@@ -166,3 +166,42 @@ Code written by the AI (Claude Code) and executed/checked in the session:
   21/28/29 July; campaign figures updated in all documents (427.3 kWh shifted,
   42.1 kWh avoided, −4.37 % peak, M&V 148 / 464 / 469 kWh). Screenshots and
   figures regenerated. Web app and CLI give identical results.
+
+## Entry 10 – Fresh-clone validation of the installation guide (2026-11-26)
+
+- Commits created (3 logical commits). The repository was cloned into a
+  scratch folder and every command of the installation guide was executed:
+  venv + pip, 75 backend tests passed, `npm ci`, `npm run build`, 8 frontend
+  tests passed, type check OK, uvicorn (alternative port), Vite dev server with
+  proxy, pipeline (identical results), `docker compose up --build -d` →
+  healthy.
+- Issues found: (1) `.env.example` contained a *relative* SQLite path that
+  would create the database under `backend/data/` when uvicorn runs from
+  `backend/` → line commented out (default absolute path used). (2) On Windows
+  the Vite dev server answers on `localhost` (IPv6) but not on `127.0.0.1` →
+  troubleshooting entry added.
+
+## Entry 11 – Documentation consistency checks (2026-11-26)
+
+- Test counts per file verified with `pytest --collect-only` (API 26, data 11,
+  DR 17, ML 10, tariffs 11 = 75); the AI report draft said "19 DR tests" →
+  corrected to 17.
+- The documents said "10 recommendation rules"; the code has 11 (Entry 3 was
+  written before the back-of-house rule was added) → corrected everywhere.
+- PDFs (deliverables 2, 4, 5, 7) generated with headless Edge from
+  `docs/deliverables_src/*.md`.
+
+## Entry 12 – Deliverables and final audit (2026-11-26)
+
+- Presentation built with python-pptx (18 slides, speaker notes, screenshots and
+  figures) and exported to PDF with Microsoft PowerPoint (COM) — PowerPoint
+  opened the file without error.
+- **Problem found in the first slide review:** screenshots cropped inside
+  PowerPoint were distorted/unreadable (slides 7, 9, 14); a stray Markdown `*`
+  and a wrapped card title. Fixed by pre-cropping screenshots to the relevant
+  regions; chart legend moved below the plot.
+- Final audit: all PDFs open (18, 25, 14, 13, 12 pages); placeholder scan finds
+  only the intentional `<repository-url>`; the AI report's human-review table is
+  intentionally left for the team.
+- Final test run on the final code: backend **75 passed**, frontend **8 passed**,
+  type check OK, production build OK.

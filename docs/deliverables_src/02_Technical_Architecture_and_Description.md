@@ -93,7 +93,7 @@ The system is a layered, modular application:
 | Clustering | `services/clustering.py` | Scaling, K-Means, k evaluation, label rules, validation (ARI) |
 | Analytics | `services/analytics.py` | Overview, load views, heatmaps, segmentation persistence |
 | Baseline | `services/baseline.py` | Comparable-days / high-X-of-Y / adjustment / control group, accuracy |
-| Recommendations | `services/recommendations.py` | 10 no-wire rules, savings, confidence, explanations |
+| Recommendations | `services/recommendations.py` | 11 no-wire rules, savings, confidence, explanations |
 | Tariffs | `services/tariffs.py` | Prices, response model, bills, PTR rebates, benefit views |
 | Campaigns | `services/campaigns.py` | Targeting, messages, participation simulation, measurement |
 | Chat | `services/chat_assistant.py` | Rule-based intent detection and personalised answers |

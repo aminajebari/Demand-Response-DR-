@@ -85,7 +85,7 @@ def charts() -> None:
     shade_peak(ax)
     ax.set(xlabel="Hour of day", ylabel="Average load (kW)", title="Average weekday system load by category (synthetic data)")
     ax.set_xticks(range(0, 24, 2))
-    ax.legend(ncol=4, loc="upper left", fontsize=9)
+    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=9)
     save(fig, "fig_system_profile.png")
 
     # 2. Silhouette by k --------------------------------------------------------

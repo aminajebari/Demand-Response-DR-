@@ -177,9 +177,25 @@ repository root (see the Reproduction Guide).
 
 # 9. Verification log (2026-11-26)
 
+All commands below were run on a **fresh `git clone`** of the repository
+(Windows 11, Git Bash; Python 3.14.7, Node 26.13.1, Docker 29.8.2).
+
 | Check | Command | Result |
 |---|---|---|
-| Fresh clone install | `python -m venv`, `pip install -r requirements-dev.txt` | see final report of the session (§ 9 is updated by the build) |
+| Configuration | `cp .env.example .env` | OK (defaults used) |
+| Python environment | `python -m venv .venv` + `pip install -r requirements-dev.txt` | OK |
+| Backend tests | `python -m pytest` | **75 passed** (44 s) |
+| Frontend install | `npm ci` | OK (155 packages) |
+| Frontend build | `npm run build` | OK (tsc + vite) |
+| Frontend tests | `npm test` | **8 passed** |
+| Type check | `npm run typecheck` | OK, no error |
+| Backend run | `uvicorn app.main:app --port 8002`* | `/api/health` OK; DB created in `data/`; built UI served at `/` |
+| Dev server | `VITE_API_PROXY=http://127.0.0.1:8002 npx vite --port 5174`* | UI, `/api` and `/docs` proxied (via `http://localhost:5174`) |
+| Pipeline | `python scripts/run_pipeline.py` | Same results as the reference run (peak −4.368 %, 427.32 kWh shifted) |
+| Docker | `docker compose up --build -d` | container **healthy**, `/api/health` OK, UI served; `docker compose down -v` OK |
+
+\* Alternative ports were used during the check because 8000/5173 were
+occupied by another instance; the default commands differ only by the port.
 
 # 10. Troubleshooting
 
@@ -191,6 +207,7 @@ repository root (see the Reproduction Guide).
 | Frontend shows "Something went wrong / Failed to fetch" | Backend not running or wrong proxy target; check `/api/health`. |
 | HTTP 409 "No dataset loaded" | `DR_AUTO_SEED=false` and empty DB → regenerate via API/UI. |
 | HTTP 401 | `DR_API_KEY` set: send `X-API-Key` (or `VITE_API_KEY` for the UI). |
+| Dev server not reachable on `http://127.0.0.1:5173` | Vite listens on `localhost` (IPv6 `::1` on Windows): open `http://localhost:5173`, or run `npm run dev -- --host 127.0.0.1`. |
 | Charts empty after code changes | Rebuild the frontend (`npm run build`) or use `npm run dev`. |
 | Docker "cannot connect to the Docker daemon" | Start Docker Desktop and wait until it is running. |
 | PowerShell blocks `Activate.ps1` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or call `.venv\Scripts\python.exe` directly. |

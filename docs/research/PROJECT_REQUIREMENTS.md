@@ -35,7 +35,7 @@ hourly smart-meter data it already holds. Workflow:
 | FR-B2 | Scaling + K-Means; compare k with silhouette and other metrics | B | Implemented (silhouette, Davies–Bouldin, Calinski–Harabasz, inertia) |
 | FR-B3 | Segment labels derived from cluster characteristics | B | Implemented (scoring rules + Hungarian assignment) |
 | FR-B4 | Segmentation dashboard: distribution, characteristics, consumption, peak, flexibility, customer-level assignment | B | Implemented |
-| FR-C1 | Contextual no-wire recommendations with all required fields | C | 10 rules |
+| FR-C1 | Contextual no-wire recommendations with all required fields | C | 11 rules |
 | FR-C2 | Separate energy reduction and load shifting | C, G | Implemented everywhere |
 | FR-C3 | CO₂ only with an explicitly documented factor | C | Configurable; disabled by default |
 | FR-C4 | Baseline model from comparable historical periods; baseline vs actual; peak before/after | C | Implemented (`baseline.py`, M&V view) |

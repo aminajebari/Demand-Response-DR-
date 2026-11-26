@@ -22,7 +22,7 @@ Complementary reference: Accenture (2015), *The New Energy Consumer*.
 |---|---|
 | A. Consumption data | Synthetic generator (100 customers × 30 days hourly), CSV import, validation, cleaning, imputation, analytics (hourly / daily / weekly, heatmaps) |
 | B. Segmentation | 9 load-shape features → StandardScaler → K-Means; k chosen by silhouette (with Davies–Bouldin, Calinski–Harabasz); segment names derived from centroids |
-| C. No-wire DR engine | 10 behavioural rules (EV timer, delay-start appliances, AC set-point/pre-cooling, staggering, after-hours shutdown, batch-process rescheduling…); load shifting and energy reduction always kept separate; baselines (comparable days, high-X-of-Y, same-day adjustment, control group) |
+| C. No-wire DR engine | 11 behavioural rules (EV timer, delay-start appliances, AC set-point/pre-cooling, staggering, after-hours shutdown, batch-process rescheduling…); load shifting and energy reduction always kept separate; baselines (comparable days, high-X-of-Y, same-day adjustment, control group) |
 | D. Campaigns | Objective, mechanism (info / ToU / CPP / PTR), segments, window, event days; ranked targeting; personalised notifications; seeded participation simulation |
 | E. Digital channels | Simulated in-home display, web portal and deterministic chat assistant (no external API key) |
 | F. Tariffs | Flat, ToU, CPP, PTR, RTP: bills, price curves, response simulation, consumer / utility / system benefits |

@@ -18,10 +18,10 @@
 <p class="sub">Same code path for the web application and for <code>scripts/run_pipeline.py</code> (reproduction).</p>
 <div class="r">
   <div class="s"><b>1 · Ingest</b>Synthetic generator (seed) or CSV import<br><code>customer_id, timestamp, energy_kwh</code></div><div class="a">→</div>
-  <div class="s"><b>2 · Validate &amp; clean</b>non-numeric, negative, spikes (&gt;1.5×contract or 20×median), duplicates, missing hours; interpolation ≤3 h, else same-hour/day-type mean; flags</div><div class="a">→</div>
+  <div class="s"><b>2 · Validate &amp; clean</b>non-numeric, negative, out-of-range (spikes (&gt;1.5×contract or 20×median)gt;1.5×contracted power; statistical fallback without contract), duplicates, missing hours; interpolation ≤3 h, else same-hour/day-type mean; flags</div><div class="a">→</div>
   <div class="s"><b>3 · Features</b>9 clustering features (log avg/max, peak/off-peak, CV, evening/day/night shares, weekend ratio, flexibility)</div><div class="a">→</div>
   <div class="s"><b>4 · Segment</b>StandardScaler → K-Means (k = 2…8 evaluated) → parsimony rule → centroid-based labels</div><div class="a">→</div>
-  <div class="s"><b>5 · Recommend</b>10 no-wire rules on meter history + declared appliances; shift vs avoid; savings by tariff</div><div class="a">→</div>
+  <div class="s"><b>5 · Recommend</b>11 no-wire rules on meter history + declared appliances; shift vs avoid; savings by tariff</div><div class="a">→</div>
   <div class="s"><b>6 · Campaign</b>targeting, notifications, seeded participation, event-day load modification</div><div class="a">→</div>
   <div class="s"><b>7 · Measure</b>counterfactual vs post-DR; comparable-days baseline (± same-day adjustment); KPIs by segment</div>
 </div>
