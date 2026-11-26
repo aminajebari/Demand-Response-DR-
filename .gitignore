@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Data produced at runtime (regenerable with the seed)
+data/*.db
+data/raw/*.csv
+data/processed/*.csv
+data/generated/*.csv
+!data/**/.gitkeep
+
+# Copyrighted reference documents (not redistributable)
+references/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+data/generated/pipeline_outputs/*.db
+data/generated/pipeline_outputs/data/
+docs/deliverables_src/_*.html

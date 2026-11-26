@@ -1,0 +1,20 @@
+# Single-service deployment: FastAPI serves the API and the built React app.
+# Start:  docker compose up --build    ->  http://localhost:8000
+services:
+  dr-platform:
+    build: .
+    image: dr-platform:1.0.0
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DR_DATABASE_URL: sqlite:////data/dr_platform.db
+      DR_DATA_DIR: /data
+    volumes:
+      - dr-data:/data
+    restart: unless-stopped
+
+volumes:
+  dr-data:

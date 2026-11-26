@@ -1,0 +1,9 @@
+# Runtime dependencies of the Demand Response Management Platform backend.
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+SQLAlchemy>=2.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+python-multipart>=0.0.9
