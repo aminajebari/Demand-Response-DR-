@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-navy-950: #0a1a33;
+  --color-navy-900: #0f2747;
+  --color-navy-800: #17355e;
+  --color-navy-700: #214676;
+  --color-navy-100: #e3e9f2;
+  --color-surface: #f5f7fa;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-surface text-slate-800 antialiased; font-feature-settings: "tnum" 1; }
+
+/* Recharts focus outline cleanup */
+.recharts-wrapper:focus, .recharts-surface:focus { outline: none; }
