@@ -1,0 +1,32 @@
+{
+  "window_start_hour": 17,
+  "window_end_hour": 21,
+  "window_mean_kw": 741.53,
+  "peak_hour_of_day": 19,
+  "system_peak_kw": 930.74,
+  "system_peak_timestamp": "2026-07-29T17:00:00",
+  "p95_threshold_kw": 869.09,
+  "hours_above_p95": 36,
+  "top_peak_days": [
+    {
+      "date": "2026-07-29",
+      "peak_kw": 930.74
+    },
+    {
+      "date": "2026-07-21",
+      "peak_kw": 930.48
+    },
+    {
+      "date": "2026-07-07",
+      "peak_kw": 914.67
+    },
+    {
+      "date": "2026-07-28",
+      "peak_kw": 912.77
+    },
+    {
+      "date": "2026-07-03",
+      "peak_kw": 910.54
+    }
+  ]
+}

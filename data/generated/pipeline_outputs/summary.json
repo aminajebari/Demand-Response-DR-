@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-11-26T18:28:28",
+  "seed": 42,
+  "note": "Synthetic data; simulated results. Not real-world measurements.",
+  "dataset": {
+    "customers": 100,
+    "hours": 720,
+    "imputed_cells": 154
+  },
+  "segmentation": {
+    "k": 6,
+    "silhouette": 0.453,
+    "labels": [
+      "Stable low-consumption users",
+      "Commercial daytime consumers",
+      "Evening-heavy consumers",
+      "Continuous baseload consumers",
+      "Flexible residential consumers",
+      "High-consumption peak users"
+    ],
+    "ari_vs_archetypes": 0.4025
+  },
+  "recommendations": {
+    "peak_reduction_kw": 109.45,
+    "shifted_kwh_month": 12639.29,
+    "avoided_kwh_month": 1615.06
+  },
+  "tariffs": {
+    "flat": {
+      "bill_before": 76129.17,
+      "bill_after": 76129.17,
+      "system_peak_reduction_pct": 0.0
+    },
+    "tou": {
+      "bill_before": 81380.01,
+      "bill_after": 78911.43,
+      "system_peak_reduction_pct": 8.514
+    },
+    "cpp": {
+      "bill_before": 78765.61,
+      "bill_after": 77813.5,
+      "system_peak_reduction_pct": 1.727
+    },
+    "ptr": {
+      "bill_before": 75888.42,
+      "bill_after": 75434.08,
+      "system_peak_reduction_pct": 1.727
+    },
+    "rtp": {
+      "bill_before": 77478.14,
+      "bill_after": 75921.63,
+      "system_peak_reduction_pct": 8.514
+    }
+  },
+  "campaign": {
+    "targeted": 40,
+    "participants": 21,
+    "participation_rate": 0.525,
+    "peak_before_kw": 930.74,
+    "peak_after_kw": 890.08,
+    "peak_reduction_pct": 4.368,
+    "window_energy_reduction_kwh": 469.4,
+    "energy_shifted_kwh": 427.32,
+    "energy_avoided_kwh": 42.07,
+    "customer_savings_total": 365.35,
+    "measured_reduction_unadjusted_kwh": 148.15,
+    "measured_reduction_adjusted_kwh": 463.66,
+    "true_reduction_participants_kwh": 469.4
+  },
+  "runtime_s": 8.2
+}

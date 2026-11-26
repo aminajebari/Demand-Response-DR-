@@ -1,0 +1,27 @@
+{
+  "input_rows": 72000,
+  "invalid_timestamps": 0,
+  "non_numeric_values": 0,
+  "missing_values": 144,
+  "duplicate_rows": 0,
+  "negative_values": 6,
+  "missing_hours_in_series": 0,
+  "outliers_removed": 4,
+  "cells_to_impute": 154,
+  "customers": 100,
+  "hours": 720,
+  "start": "2026-07-01T00:00:00",
+  "end": "2026-07-30T23:00:00",
+  "output_cells": 72000,
+  "imputed_cells": 154,
+  "imputed_share_pct": 0.214,
+  "unit": "kWh per hour (= average kW)",
+  "rules": [
+    "negative readings set to missing",
+    "readings > 1.5 x contracted power (or, if unknown, > max(20 x median, 3 x P99)) set to missing",
+    "gaps <= 3 h linearly interpolated",
+    "longer gaps filled with same-hour, same-day-type customer mean"
+  ],
+  "seed": 42,
+  "synthetic": true
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Architecture</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;background:#fff;color:#1e293b}
+  .wrap{width:1400px;height:820px;position:relative;padding:28px;box-sizing:border-box}
+  h1{margin:0 0 6px;font-size:26px;color:#0f2747}
+  p.sub{margin:0 0 18px;color:#64748b;font-size:15px}
+  .row{display:flex;gap:16px;margin-bottom:14px;align-items:stretch}
+  .layer{flex:0 0 210px;border-radius:10px;background:#0f2747;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:14px;font-weight:600;font-size:16px}
+  .layer small{font-weight:400;color:#cbd5e1;font-size:12px;margin-top:4px}
+  .box{flex:1;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:#f8fafc;font-size:13.5px}
+  .box b{display:block;color:#0f2747;font-size:14.5px;margin-bottom:3px}
+  .acc{border-color:#257de0;background:#eef5fd}
+  .grn{border-color:#008a17;background:#eefaf0}
+  .arrow{text-align:center;color:#94a3b8;font-size:20px;margin:-8px 0 2px 226px;width:1100px}
+  .docker{position:absolute;left:270px;top:222px;width:1108px;height:478px;border:2px dashed #0f4a96;border-radius:14px}
+  .docker span{position:absolute;top:-12px;right:16px;background:#fff;padding:0 8px;color:#0f4a96;font-weight:600;font-size:13px}
+</style></head><body><div class="wrap">
+<h1>GridFlex DR – system architecture</h1>
+<p class="sub">Layered, modular architecture. One container serves the REST API and the built React application.</p>
+<div class="row">
+  <div class="layer">Users<small>browser</small></div>
+  <div class="box"><b>DR programme operator</b>Overview · Analytics · Segmentation · Recommendations · Campaigns · Tariffs · Impact · Technical</div>
+  <div class="box"><b>Customer (simulated channels)</b>In-home display · Web portal · Chat assistant</div>
+</div>
+<div class="arrow">▼ HTTPS / JSON</div>
+<div class="row">
+  <div class="layer">Presentation<small>React 19 · TypeScript · Vite · Tailwind · Recharts</small></div>
+  <div class="box acc"><b>Single-page application</b>9 pages, typed API client (services/api.ts), data hook (useApi), validated chart palette, form validation</div>
+</div>
+<div class="arrow">▼ REST /api/* (OpenAPI at /docs)</div>
+<div class="row">
+  <div class="layer">API<small>FastAPI · Pydantic</small></div>
+  <div class="box"><b>routes_data</b>data · analytics · customers · segmentation</div>
+  <div class="box"><b>routes_dr</b>recommendations · baseline · campaigns · tariffs · impact · portal · system</div>
+  <div class="box"><b>Cross-cutting</b>API-key guard on writes · input validation · CORS · security headers · NaN-safe JSON</div>
+</div>
+<div class="arrow">▼ Python calls</div>
+<div class="row">
+  <div class="layer">Services<small>Pandas · NumPy · scikit-learn</small></div>
+  <div class="box grn"><b>Data</b>data_generator · preprocessing · datastore (cache)</div>
+  <div class="box grn"><b>Analytics &amp; ML</b>features · clustering (K-Means) · analytics</div>
+  <div class="box grn"><b>Demand Response</b>baseline · recommendations · campaigns · tariffs</div>
+  <div class="box grn"><b>Engagement</b>chat_assistant (rule-based)</div>
+</div>
+<div class="arrow">▼ SQLAlchemy ORM</div>
+<div class="row">
+  <div class="layer">Persistence<small>SQLAlchemy 2</small></div>
+  <div class="box"><b>SQLite</b> (demo, file in data/ or Docker volume) — <b style="display:inline">PostgreSQL</b> via DR_DATABASE_URL<br>customers · measurements · weather · quality reports · segmentation runs/assignments · campaigns · targets · notifications</div>
+</div>
+<div class="docker"><span>Docker container (python:3.12-slim) – port 8000</span></div>
+</div></body></html>

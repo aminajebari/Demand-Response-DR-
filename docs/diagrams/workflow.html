@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Workflow</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;background:#fff;color:#1e293b}
+  .wrap{width:1400px;height:640px;padding:28px;box-sizing:border-box}
+  h1{margin:0 0 4px;font-size:26px;color:#0f2747}
+  p.sub{margin:0 0 26px;color:#64748b;font-size:15px}
+  .loop{display:flex;align-items:stretch;gap:0}
+  .step{width:170px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;padding:14px 12px;box-sizing:border-box}
+  .step .n{display:inline-flex;width:26px;height:26px;border-radius:13px;background:#0f2747;color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .step h2{margin:8px 0 4px;font-size:18px;color:#0f2747}
+  .step .m{font-size:12px;color:#257de0;font-weight:600;margin-bottom:6px}
+  .step p{margin:0;font-size:12.5px;line-height:1.4;color:#334155}
+  .arr{width:22px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:22px}
+  .back{margin:18px 0 0 85px;width:1180px;border:2px solid #008a17;border-top:none;height:34px;border-radius:0 0 14px 14px;position:relative}
+  .back span{position:absolute;left:50%;transform:translateX(-50%);bottom:-12px;background:#fff;padding:0 10px;color:#008a17;font-weight:600;font-size:14px}
+  .note{margin-top:34px;font-size:13px;color:#64748b}
+</style></head><body><div class="wrap">
+<h1>The DR management loop implemented by the platform</h1>
+<p class="sub">Each step is an operational page backed by an API endpoint and a tested service.</p>
+<div class="loop">
+  <div class="step"><span class="n">1</span><h2>Analyze</h2><div class="m">Module A · Analytics</div><p>Hourly meter data validated and cleaned; system peak window detected (17–21 h).</p></div><div class="arr">→</div>
+  <div class="step"><span class="n">2</span><h2>Segment</h2><div class="m">Module B · Segmentation</div><p>9 load-shape features, StandardScaler, K-Means; labels derived from centroids.</p></div><div class="arr">→</div>
+  <div class="step"><span class="n">3</span><h2>Target</h2><div class="m">Module D · Campaigns</div><p>Rank consenting customers by expected kW × participation probability.</p></div><div class="arr">→</div>
+  <div class="step"><span class="n">4</span><h2>Recommend</h2><div class="m">Module C · DR engine</div><p>No-wire actions with shifted / avoided energy, savings, confidence.</p></div><div class="arr">→</div>
+  <div class="step"><span class="n">5</span><h2>Engage</h2><div class="m">Module E · Channels</div><p>Personalised notification on the customer's own channel: IHD, portal, chat.</p></div><div class="arr">→</div>
+  <div class="step"><span class="n">6</span><h2>Measure</h2><div class="m">Module G · Impact</div><p>Baseline vs post-DR, peak reduction, M&amp;V baseline error, segment results.</p></div><div class="arr">→</div>
+  <div class="step"><span class="n">7</span><h2>Improve</h2><div class="m">Module F · Tariffs</div><p>Compare business models (ToU, CPP, PTR, RTP); adjust targeting and incentives.</p></div>
+</div>
+<div class="back"><span>feedback: next campaign</span></div>
+<p class="note">Inspired by IEA (2016) ch. 6 (peak shaving, valley filling, baselines, dynamic pricing) and Accenture (2015) (digital engagement, analytics-powered insights).</p>
+</div></body></html>

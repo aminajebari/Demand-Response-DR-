@@ -1,0 +1,429 @@
+{
+  "k": 6,
+  "silhouette": 0.453,
+  "evaluation": [
+    {
+      "k": 2,
+      "silhouette": 0.5142,
+      "davies_bouldin": 0.8947,
+      "calinski_harabasz": 78.7,
+      "inertia": 499.15,
+      "min_cluster_size": 24
+    },
+    {
+      "k": 3,
+      "silhouette": 0.3869,
+      "davies_bouldin": 0.9446,
+      "calinski_harabasz": 75.39,
+      "inertia": 352.32,
+      "min_cluster_size": 24
+    },
+    {
+      "k": 4,
+      "silhouette": 0.4493,
+      "davies_bouldin": 0.7351,
+      "calinski_harabasz": 97.89,
+      "inertia": 221.72,
+      "min_cluster_size": 4
+    },
+    {
+      "k": 5,
+      "silhouette": 0.4425,
+      "davies_bouldin": 0.7376,
+      "calinski_harabasz": 109.82,
+      "inertia": 160.03,
+      "min_cluster_size": 4
+    },
+    {
+      "k": 6,
+      "silhouette": 0.453,
+      "davies_bouldin": 0.6701,
+      "calinski_harabasz": 109.59,
+      "inertia": 131.78,
+      "min_cluster_size": 4
+    },
+    {
+      "k": 7,
+      "silhouette": 0.4367,
+      "davies_bouldin": 0.7695,
+      "calinski_harabasz": 109.77,
+      "inertia": 111.36,
+      "min_cluster_size": 4
+    },
+    {
+      "k": 8,
+      "silhouette": 0.4562,
+      "davies_bouldin": 0.7186,
+      "calinski_harabasz": 115.78,
+      "inertia": 91.75,
+      "min_cluster_size": 4
+    }
+  ],
+  "profiles": [
+    {
+      "cluster_id": 0,
+      "label": "Stable low-consumption users",
+      "description": "Small, steady consumption with limited flexibility.",
+      "size": 31,
+      "category_mix": {
+        "residential": 1.0
+      },
+      "avg_kw": 0.661,
+      "avg_daily_kwh": 15.88,
+      "avg_peak_kw": 2.457,
+      "avg_peak_share": 0.3793,
+      "avg_flex_kw": 0.279,
+      "avg_flex_share": 0.2157,
+      "total_flex_kw": 8.66,
+      "centroid": {
+        "log_avg_kw": -0.229,
+        "log_max_kw": 0.354,
+        "peak_offpeak_ratio": 2.7101,
+        "cv": 0.6447,
+        "evening_share": 0.4315,
+        "daytime_share": 0.3785,
+        "night_share": 0.1282,
+        "weekend_ratio": 1.1358,
+        "flex_share": 0.2157
+      },
+      "centroid_z": {
+        "log_avg_kw": -0.841,
+        "log_max_kw": -0.948,
+        "peak_offpeak_ratio": -0.726,
+        "cv": -0.496,
+        "evening_share": 0.315,
+        "daytime_share": -0.573,
+        "night_share": 0.67,
+        "weekend_ratio": 0.512,
+        "flex_share": -0.312
+      },
+      "distinguishing_features": [
+        {
+          "feature": "log_max_kw",
+          "z": -0.95,
+          "direction": "low"
+        },
+        {
+          "feature": "log_avg_kw",
+          "z": -0.84,
+          "direction": "low"
+        },
+        {
+          "feature": "peak_offpeak_ratio",
+          "z": -0.73,
+          "direction": "low"
+        }
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "label": "Commercial daytime consumers",
+      "description": "Consumption concentrated in business hours, lower on weekends.",
+      "size": 20,
+      "category_mix": {
+        "commercial": 0.7,
+        "industrial": 0.3
+      },
+      "avg_kw": 14.242,
+      "avg_daily_kwh": 341.82,
+      "avg_peak_kw": 34.363,
+      "avg_peak_share": 0.2347,
+      "avg_flex_kw": 2.719,
+      "avg_flex_share": 0.1416,
+      "total_flex_kw": 54.38,
+      "centroid": {
+        "log_avg_kw": 1.0992,
+        "log_max_kw": 1.5053,
+        "peak_offpeak_ratio": 3.3845,
+        "cv": 0.82,
+        "evening_share": 0.1869,
+        "daytime_share": 0.6744,
+        "night_share": 0.0757,
+        "weekend_ratio": 0.4585,
+        "flex_share": 0.1416
+      },
+      "centroid_z": {
+        "log_avg_kw": 1.415,
+        "log_max_kw": 1.402,
+        "peak_offpeak_ratio": -0.207,
+        "cv": 0.201,
+        "evening_share": -1.641,
+        "daytime_share": 1.758,
+        "night_share": -0.582,
+        "weekend_ratio": -1.818,
+        "flex_share": -0.917
+      },
+      "distinguishing_features": [
+        {
+          "feature": "weekend_ratio",
+          "z": -1.82,
+          "direction": "low"
+        },
+        {
+          "feature": "daytime_share",
+          "z": 1.76,
+          "direction": "high"
+        },
+        {
+          "feature": "evening_share",
+          "z": -1.64,
+          "direction": "low"
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "label": "Evening-heavy consumers",
+      "description": "Most consumption between 18:00 and midnight, overlapping the system peak.",
+      "size": 31,
+      "category_mix": {
+        "residential": 1.0
+      },
+      "avg_kw": 1.104,
+      "avg_daily_kwh": 26.5,
+      "avg_peak_kw": 4.097,
+      "avg_peak_share": 0.4384,
+      "avg_flex_kw": 0.766,
+      "avg_flex_share": 0.3214,
+      "total_flex_kw": 23.74,
+      "centroid": {
+        "log_avg_kw": 0.0337,
+        "log_max_kw": 0.6013,
+        "peak_offpeak_ratio": 4.2752,
+        "cv": 0.7565,
+        "evening_share": 0.4498,
+        "daytime_share": 0.4177,
+        "night_share": 0.0816,
+        "weekend_ratio": 1.1621,
+        "flex_share": 0.3214
+      },
+      "centroid_z": {
+        "log_avg_kw": -0.395,
+        "log_max_kw": -0.443,
+        "peak_offpeak_ratio": 0.479,
+        "cv": -0.051,
+        "evening_share": 0.461,
+        "daytime_share": -0.265,
+        "night_share": -0.441,
+        "weekend_ratio": 0.602,
+        "flex_share": 0.551
+      },
+      "distinguishing_features": [
+        {
+          "feature": "weekend_ratio",
+          "z": 0.6,
+          "direction": "high"
+        },
+        {
+          "feature": "flex_share",
+          "z": 0.55,
+          "direction": "high"
+        },
+        {
+          "feature": "peak_offpeak_ratio",
+          "z": 0.48,
+          "direction": "high"
+        }
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "label": "Continuous baseload consumers",
+      "description": "Large, flat round-the-clock load (e.g. continuous processes).",
+      "size": 4,
+      "category_mix": {
+        "industrial": 1.0
+      },
+      "avg_kw": 34.946,
+      "avg_daily_kwh": 838.7,
+      "avg_peak_kw": 41.662,
+      "avg_peak_share": 0.2105,
+      "avg_flex_kw": 0.949,
+      "avg_flex_share": 0.0265,
+      "total_flex_kw": 3.8,
+      "centroid": {
+        "log_avg_kw": 1.5368,
+        "log_max_kw": 1.6125,
+        "peak_offpeak_ratio": 1.0167,
+        "cv": 0.0692,
+        "evening_share": 0.2437,
+        "daytime_share": 0.4163,
+        "night_share": 0.2519,
+        "weekend_ratio": 0.9981,
+        "flex_share": 0.0265
+      },
+      "centroid_z": {
+        "log_avg_kw": 2.158,
+        "log_max_kw": 1.621,
+        "peak_offpeak_ratio": -2.031,
+        "cv": -2.786,
+        "evening_share": -1.187,
+        "daytime_share": -0.275,
+        "night_share": 3.621,
+        "weekend_ratio": 0.038,
+        "flex_share": -1.856
+      },
+      "distinguishing_features": [
+        {
+          "feature": "night_share",
+          "z": 3.62,
+          "direction": "high"
+        },
+        {
+          "feature": "cv",
+          "z": -2.79,
+          "direction": "low"
+        },
+        {
+          "feature": "log_avg_kw",
+          "z": 2.16,
+          "direction": "high"
+        }
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "label": "Flexible residential consumers",
+      "description": "Variable, appliance-driven load with the highest share of behaviourally shiftable energy.",
+      "size": 10,
+      "category_mix": {
+        "residential": 1.0
+      },
+      "avg_kw": 1.171,
+      "avg_daily_kwh": 28.11,
+      "avg_peak_kw": 9.93,
+      "avg_peak_share": 0.5387,
+      "avg_flex_kw": 1.558,
+      "avg_flex_share": 0.5101,
+      "total_flex_kw": 15.58,
+      "centroid": {
+        "log_avg_kw": 0.064,
+        "log_max_kw": 0.983,
+        "peak_offpeak_ratio": 5.9641,
+        "cv": 1.2945,
+        "evening_share": 0.5287,
+        "daytime_share": 0.3533,
+        "night_share": 0.0723,
+        "weekend_ratio": 0.9691,
+        "flex_share": 0.5101
+      },
+      "centroid_z": {
+        "log_avg_kw": -0.343,
+        "log_max_kw": 0.336,
+        "peak_offpeak_ratio": 1.78,
+        "cv": 2.088,
+        "evening_share": 1.092,
+        "daytime_share": -0.771,
+        "night_share": -0.664,
+        "weekend_ratio": -0.062,
+        "flex_share": 2.091
+      },
+      "distinguishing_features": [
+        {
+          "feature": "flex_share",
+          "z": 2.09,
+          "direction": "high"
+        },
+        {
+          "feature": "cv",
+          "z": 2.09,
+          "direction": "high"
+        },
+        {
+          "feature": "peak_offpeak_ratio",
+          "z": 1.78,
+          "direction": "high"
+        }
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "label": "High-consumption peak users",
+      "description": "Largest loads of the portfolio with a pronounced peak-hour component.",
+      "size": 4,
+      "category_mix": {
+        "commercial": 1.0
+      },
+      "avg_kw": 9.4,
+      "avg_daily_kwh": 225.6,
+      "avg_peak_kw": 28.741,
+      "avg_peak_share": 0.4157,
+      "avg_flex_kw": 3.302,
+      "avg_flex_share": 0.1756,
+      "total_flex_kw": 13.21,
+      "centroid": {
+        "log_avg_kw": 0.9729,
+        "log_max_kw": 1.458,
+        "peak_offpeak_ratio": 4.3322,
+        "cv": 0.9721,
+        "evening_share": 0.4735,
+        "daytime_share": 0.4394,
+        "night_share": 0.0653,
+        "weekend_ratio": 1.1534,
+        "flex_share": 0.1756
+      },
+      "centroid_z": {
+        "log_avg_kw": 1.2,
+        "log_max_kw": 1.306,
+        "peak_offpeak_ratio": 0.523,
+        "cv": 0.806,
+        "evening_share": 0.651,
+        "daytime_share": -0.093,
+        "night_share": -0.83,
+        "weekend_ratio": 0.572,
+        "flex_share": -0.639
+      },
+      "distinguishing_features": [
+        {
+          "feature": "log_max_kw",
+          "z": 1.31,
+          "direction": "high"
+        },
+        {
+          "feature": "log_avg_kw",
+          "z": 1.2,
+          "direction": "high"
+        },
+        {
+          "feature": "night_share",
+          "z": -0.83,
+          "direction": "low"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "available": true,
+    "adjusted_rand_index_vs_archetype": 0.4025,
+    "adjusted_rand_index_vs_category": 0.3343,
+    "crosstab": {
+      "0": {
+        "daytime_home": 2,
+        "evening_family": 9,
+        "low_stable": 14,
+        "night_water_heater": 6
+      },
+      "1": {
+        "office": 8,
+        "retail": 6,
+        "two_shift_industry": 6
+      },
+      "2": {
+        "ac_heavy": 15,
+        "daytime_home": 4,
+        "evening_family": 11,
+        "low_stable": 1
+      },
+      "3": {
+        "continuous_industry": 4
+      },
+      "4": {
+        "ev_owner": 10
+      },
+      "5": {
+        "restaurant": 4
+      }
+    },
+    "note": "Archetypes are the hidden generator profiles of the synthetic data; they are never used as clustering input. ARI = 1 means identical partitions, ~0 random."
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Data model</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;background:#fff;color:#1e293b}
+  .wrap{width:1400px;height:760px;padding:28px;box-sizing:border-box;position:relative}
+  h1{margin:0 0 4px;font-size:26px;color:#0f2747}
+  p.sub{margin:0 0 18px;color:#64748b;font-size:15px}
+  .t{position:absolute;width:280px;border:1.5px solid #0f2747;border-radius:8px;overflow:hidden;font-size:12.5px;background:#fff}
+  .t h2{margin:0;background:#0f2747;color:#fff;font-size:14px;padding:6px 10px}
+  .t ul{list-style:none;margin:0;padding:6px 10px}
+  .t li{padding:1.5px 0;border-bottom:1px solid #f1f5f9}
+  .pk{color:#b45309;font-weight:700}.fk{color:#257de0;font-weight:600}
+  svg{position:absolute;left:0;top:0}
+</style></head><body><div class="wrap">
+<h1>Database model (SQLAlchemy ORM)</h1>
+<p class="sub">PK = primary key, FK = foreign key. No personal data is stored (pseudonymous customer IDs).</p>
+<svg width="1400" height="760"><g stroke="#94a3b8" stroke-width="2" fill="none">
+  <path d="M330 300 H430"/><path d="M330 330 C380 330 380 520 430 520"/><path d="M190 455 V560"/>
+  <path d="M710 520 H790"/><path d="M710 300 H790"/><path d="M1070 300 H1110"/><path d="M1070 520 C1090 520 1090 330 1110 330"/>
+  <path d="M330 360 C700 700 1000 700 1110 400"/></g></svg>
+<div class="t" style="left:50px;top:200px"><h2>customers</h2><ul>
+  <li><span class="pk">id</span> (C001…)</li><li>category</li><li>contracted_power_kw</li><li>has_ev / has_ac / has_washing_machine</li><li>has_dishwasher / has_electric_water_heater</li><li>has_flexible_process / has_in_home_display</li><li>preferred_channel</li><li>consent_dr_programs (opt-in)</li><li>generator_profile <i>(synthetic ground truth)</i></li></ul></div>
+<div class="t" style="left:430px;top:230px"><h2>measurements</h2><ul>
+  <li><span class="pk">id</span></li><li><span class="fk">customer_id</span> → customers</li><li>timestamp (hourly)</li><li>energy_kwh</li><li>quality_flag (ok | imputed)</li><li><i>unique (customer_id, timestamp)</i></li></ul></div>
+<div class="t" style="left:50px;top:560px"><h2>weather · data_quality_reports</h2><ul>
+  <li>weather: <span class="pk">timestamp</span>, temperature_c</li><li>reports: <span class="pk">id</span>, created_at, source, report (JSON)</li></ul></div>
+<div class="t" style="left:430px;top:440px"><h2>segmentation_runs</h2><ul>
+  <li><span class="pk">id</span>, created_at</li><li>k, silhouette, k_selection</li><li>evaluation, profiles (JSON)</li><li>feature_names, validation (JSON)</li></ul></div>
+<div class="t" style="left:790px;top:440px"><h2>segment_assignments</h2><ul>
+  <li><span class="pk">id</span></li><li><span class="fk">run_id</span> → segmentation_runs</li><li><span class="fk">customer_id</span> → customers</li><li>cluster_id, segment_label</li><li>distance_to_centroid</li></ul></div>
+<div class="t" style="left:790px;top:200px"><h2>campaigns</h2><ul>
+  <li><span class="pk">id</span>, name, objective, mechanism</li><li>incentive_value, target_segments</li><li>window_start_hour, window_end_hour</li><li>event_dates, max_customers, seed</li><li>status (draft|targeted|simulated)</li><li>results (JSON)</li></ul></div>
+<div class="t" style="left:1110px;top:200px"><h2>campaign_targets</h2><ul>
+  <li><span class="pk">id</span></li><li><span class="fk">campaign_id</span> → campaigns</li><li><span class="fk">customer_id</span> → customers</li><li>segment_label, priority_score</li><li>expected_reduction_kw</li><li>participation_probability, channel</li><li>recommendations (JSON, top 3)</li><li>participated, response_intensity, result</li></ul></div>
+<div class="t" style="left:1110px;top:500px"><h2>notifications</h2><ul>
+  <li><span class="pk">id</span></li><li><span class="fk">campaign_id</span> → campaigns</li><li><span class="fk">customer_id</span> → customers</li><li>channel, title, message</li><li>created_at, is_read</li></ul></div>
+</div></body></html>

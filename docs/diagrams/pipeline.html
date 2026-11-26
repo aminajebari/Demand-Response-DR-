@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Analytical pipeline</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",Inter,Arial,sans-serif;background:#fff;color:#1e293b}
+  .wrap{width:1400px;height:560px;padding:28px;box-sizing:border-box}
+  h1{margin:0 0 4px;font-size:26px;color:#0f2747}
+  p.sub{margin:0 0 22px;color:#64748b;font-size:15px}
+  .r{display:flex;align-items:stretch}
+  .s{flex:1;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;padding:12px;font-size:12.5px;line-height:1.45}
+  .s b{display:block;color:#0f2747;font-size:14px;margin-bottom:4px}
+  .s code{background:#e2e8f0;border-radius:4px;padding:0 3px;font-size:11.5px}
+  .a{width:26px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:20px}
+  .out{margin-top:16px;display:flex;gap:12px}
+  .o{flex:1;border-left:4px solid #257de0;background:#eef5fd;padding:8px 10px;font-size:12.5px}
+  .o.g{border-color:#008a17;background:#eefaf0}
+</style></head><body><div class="wrap">
+<h1>Data &amp; analytical pipeline</h1>
+<p class="sub">Same code path for the web application and for <code>scripts/run_pipeline.py</code> (reproduction).</p>
+<div class="r">
+  <div class="s"><b>1 · Ingest</b>Synthetic generator (seed) or CSV import<br><code>customer_id, timestamp, energy_kwh</code></div><div class="a">→</div>
+  <div class="s"><b>2 · Validate &amp; clean</b>non-numeric, negative, spikes (&gt;1.5×contract or 20×median), duplicates, missing hours; interpolation ≤3 h, else same-hour/day-type mean; flags</div><div class="a">→</div>
+  <div class="s"><b>3 · Features</b>9 clustering features (log avg/max, peak/off-peak, CV, evening/day/night shares, weekend ratio, flexibility)</div><div class="a">→</div>
+  <div class="s"><b>4 · Segment</b>StandardScaler → K-Means (k = 2…8 evaluated) → parsimony rule → centroid-based labels</div><div class="a">→</div>
+  <div class="s"><b>5 · Recommend</b>10 no-wire rules on meter history + declared appliances; shift vs avoid; savings by tariff</div><div class="a">→</div>
+  <div class="s"><b>6 · Campaign</b>targeting, notifications, seeded participation, event-day load modification</div><div class="a">→</div>
+  <div class="s"><b>7 · Measure</b>counterfactual vs post-DR; comparable-days baseline (± same-day adjustment); KPIs by segment</div>
+</div>
+<div class="out">
+  <div class="o">Outputs: quality report · features.csv · segmentation.json</div>
+  <div class="o">Outputs: recommendations.json · baseline_accuracy.json · tariffs.json</div>
+  <div class="o g">Outputs: campaign_impact.json · summary.json (data/generated/pipeline_outputs)</div>
+</div>
+</div></body></html>
